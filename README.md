@@ -48,3 +48,13 @@ git switch -c fix/task-maintenance
 ```
 
 Follow the [Session 1 lab sheet](docs/session-1-lab.md). Open `app.py` for the menu, `task_manager.py` for task operations and `tests/test_task_manager.py` for examples. Keep the pull request open in your own repository for the review on 7 January 2027.
+
+
+## Task Title Validation
+
+- Task titles must contain between 1 and 100 characters
+  after trimming leading and trailing spaces.
+- Empty titles and titles containing only spaces are rejected.
+- Duplicate task titles are allowed.
+- Invalid titles display a helpful error message.
+- Rejected titles leave existing tasks unchanged.

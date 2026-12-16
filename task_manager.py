@@ -22,7 +22,17 @@ class TaskManager:
         selected = next((t for t in self.tasks if t.id == task_id), None)
         if selected is None:
             raise ValueError("Unknown task ID.")
-        for task in self.tasks:
-            if task.title == selected.title:
-                task.done = True
-                return
+        selected.done = True
+
+    def add_task(self, title: str) -> Task:
+        title = title.strip()
+
+        if not title:
+            raise ValueError("Task title cannot be empty.")
+
+        if len(title) > 100:
+            raise ValueError("Task title cannot exceed 100 characters.")
+
+        task = Task(len(self.tasks) + 1, title)
+        self.tasks.append(task)
+        return task
